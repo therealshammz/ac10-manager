@@ -1,0 +1,30 @@
+name: tenda-ac10-manager
+
+services:
+  dash:
+    build:
+      context: .
+    image: tenda-ac10-manager:local
+    container_name: tenda-dash
+    init: true
+    restart: unless-stopped
+    # Host and container port must match: the dashboard's Host allowlist checks
+    # the actual port. Published on loopback only — do not change to 0.0.0.0.
+    ports:
+      - "127.0.0.1:${TENDA_DASH_PORT:-8090}:${TENDA_DASH_PORT:-8090}"
+    environment:
+      TENDA_ROUTER: ${TENDA_ROUTER:-192.168.0.1}
+      TENDA_STATE_DIR: /app/state
+      TENDA_DASH_HOST: 0.0.0.0
+      TENDA_DASH_PORT: ${TENDA_DASH_PORT:-8090}
+      TENDA_DASH_ALLOW_CONTAINER: "1"
+      TENDA_DASH_ALLOW_RAW: ${TENDA_DASH_ALLOW_RAW:-0}
+    volumes:
+      - tenda-state:/app/state
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  tenda-state:

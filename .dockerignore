@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+NOTES.local.md
+*.local
+router-dump.local
+src/webroot
+state
+tests
+docs
+__pycache__
+*.pyc

@@ -1,0 +1,31 @@
+# secrets / local-only
+NOTES.local.md
+*.local.md
+*.local
+.env
+
+# extracted stock webroot is proprietary Tenda content — keep local, don't publish
+src/webroot/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+
+# os / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# local MAC state (original station/config MACs)
+state/
+
+# local artifacts
+*.csv
+*.log
+
+# playwright/browser artifacts
+.playwright-mcp/
