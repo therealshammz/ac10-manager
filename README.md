@@ -13,6 +13,25 @@ the factory tools.
 > Authorized testing only. This controls a device you own or are explicitly
 > authorized to test.
 
+## Recent updates
+
+**2026-12-05 — public-release cleanup**
+- Replaced MAC sweep/hotspot workflows with one generic **Change MAC** panel:
+  current/saved-original MACs, `STA − 3` preview, read-back, reboot warning, and
+  restore from the first-seen original.
+- Removed sweep/scan, hotspot/captive/reauth, speed ranking, legacy stock-UI
+  clone, standalone PoC, and dev-only files. The published tree is now 26 files.
+- Generic interface/AP/WISP discovery from the router; no operator SSIDs,
+  addresses, MACs, or interface names in the code.
+- Dark-first SPA with grouped nav, first-run/Help, per-field explanations,
+  unsaved-change guards, toasts, loading states, copy buttons, explicit
+  destructive confirmations, and 360 px responsive layout.
+- Docker Compose + `make up`/`make down`, a persistent `tenda-state` volume, and
+  a loopback-only published port.
+- Sanitized README/docs, feature-parity table, screenshots and demo GIF.
+- **143 offline tests pass**; Docker container and live read-only status
+  verified.
+
 ## Quick start (Docker, recommended)
 
 Prerequisites: Docker Engine with Compose v2, and the Docker host connected to
@@ -206,7 +225,7 @@ tenda-ac10-manager/
 | Persistent router-side app | ❌ no writable FS; firmware partition full |
 | Firmware upgrade | ❌ no `md5sum`/`openssl` on-device; capability `firmware:false`, 501 |
 | Feature schema / list editors / backup / MTD | ✅ implemented and offline-tested |
-| Offline test suite | ✅ `python3 -m unittest discover -s tests -v` |
+| Offline test suite | ✅ 143 tests (`python3 -m unittest discover -s tests -v`) |
 
 ## Notes on secrets
 
